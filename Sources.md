@@ -104,23 +104,20 @@ A daft API proposal
 **SUCCESS RESPONSE:**
 
 ```json
-{
-  "results":
-    [
-      {
-        "id" : 1,
-        "title": "Margules with friends in Westerbork",
-        "description": "Hans Margules (above right) in front of a barrack in Westerbork camp, 1939-1941. The photo shows four Jewish refugees and two employees of the Central Refugee Camp Westerbork.",
-        "type": {
-          "label":"document",
-          "id":1
-        },
-        "start_date": "2018-10-25T15:54:05.000+02:00",
-        ...
+  [
+    {
+      "id" : 1,
+      "title": "Margules with friends in Westerbork",
+      "description": "Hans Margules (above right) in front of a barrack in Westerbork camp, 1939-1941. The photo shows four Jewish refugees and two employees of the Central Refugee Camp Westerbork.",
+      "type": {
+        "label":"document",
+        "id":1
       },
+      "start_date": "2018-10-25T15:54:05.000+02:00",
       ...
-    ]
-}
+    },
+    ...
+  ]
 ```
 
 #### Get source
@@ -139,61 +136,56 @@ A daft API proposal
 **SUCCESS RESPONSE:**
 
 ```json
+
 {
-  "results":
-    [
+  "id" : 1,
+  "title": "Margules with friends in Westerbork",
+  "description": "Hans Margules (above right) in front of a barrack in Westerbork camp, 1939-1941. The photo shows four Jewish refugees and two employees of the Central Refugee Camp Westerbork.",
+  "type": {
+    "label":"document",
+    "id":1
+  },
+  "start_date": "2018-10-25T15:54:05.000+02:00",
+  ...,
+  "files":[
+    {
+      "id":456,
+      "resolutions":{
+        "original":"https://url.to/file.png",
+        ...
+      }
+      ...
+    }
+  ],
+  "relations":{
+    "items":[
       {
-        "id" : 1,
-        "title": "Margules with friends in Westerbork",
-        "description": "Hans Margules (above right) in front of a barrack in Westerbork camp, 1939-1941. The photo shows four Jewish refugees and two employees of the Central Refugee Camp Westerbork.",
-        "type": {
-          "label":"document",
-          "id":1
-        },
-        "start_date": "2018-10-25T15:54:05.000+02:00",
-        ...,
-        "files":[
+        "id":3,
+        "title":"super title",
+        ...
+      },
+      {
+        "id":24,
+        "title":"what a title",
+        ...
+       }
+    ],
+    "exhibits":[
+      {
+        "id":3,
+        "title":"Exhibit title",
+        "exhibit_pages":[
           {
-            "id":456,
-            "resolutions":{
-              "original":"https://url.to/file.png",
-              ...
-            }
+            "id":34,
+            "title": "Exhibit pages title",
             ...
           }
         ],
-        "relations":{
-          "items":[
-            {
-              "id":3,
-              "title":"super title",
-              ...
-            },
-            {
-              "id":24,
-              "title":"what a title",
-              ...
-             }
-          ],
-          "exhibits":[
-            {
-              "id":3,
-              "title":"Exhibit title",
-              "exhibit_pages":[
-                {
-                  "id":34,
-                  "title": "Exhibit pages title",
-                  ...
-                }
-              ],
-              ...
-            }
-          ]
-        }
         ...
-      },
-      ...
+      }
     ]
+  }
+  ...
 }
 ```
 
@@ -236,7 +228,7 @@ This is how just the `title` is represented by Omeka:
 
 **Attached file and related items**
 
-In order to get the url of the file attached to the item and the properties of any attached items (or exhibits) we need to to additional API calls.
+In order to get the url of the file attached to the item and the properties of any attached items (or exhibits) we need to do additional API calls.
 Let's say we want to have a detail page of an item with the image and a list of the titles of the Exhibit in which it appears plus a preview of any linked items (eg: the item is linked with a _site item_)
 
 1. call for the _item_
@@ -247,6 +239,8 @@ Let's say we want to have a detail page of an item with the image and a list of 
 So minimum 4 api call just to display the _item_ detail page.
 
 Is it possible to have an hydrated response on the _item_?
+
+**Possible solution? [Link](https://omeka.readthedocs.io/en/latest/Reference/api/extending.html#extending-existing-resources)**
 
 **Element sets**
 
