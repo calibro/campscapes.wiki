@@ -23,30 +23,13 @@
 
 Sources types are still a draft.
 
-| type            | properties set |
-| --------------- | -------------- |
-| site            | 1              |
-| diary           | 2              |
-| testimony       | 2              |
-| interview       | 2              |
-| building        | 2              |
-| map             | 2              |
-| book            | 2              |
-| material object | 2              |
-| footage         | 2              |
-| reconstruction  | 2              |
-| report          | 2              |
-| document        | 2              |
-| newspaper       | 2              |
-| wire            | 2              |
-| gate            | 2              |
-| law             | 2              |
-| radiotelegram   | 2              |
-| exhibition      | 2              |
-| plaque          | 2              |
-| article         | 2              |
-| drawing         | 2              |
-| monument        | 2              |
+| type      | properties set |
+| --------- | -------------- |
+| site      | 1              |
+| source    | 2              |
+| icon      | 2              |
+| reference | 3              |
+| hyperlink | 4              |
 
 ### Properties sets
 
@@ -65,24 +48,46 @@ Based on source type properties can be different.
 | description    | `string` | ✅        |
 | attachment     | `object` | ✅        |
 
-**Set 2**
+**Set 2\***
 
-| name             | type      | mandatory |
-| ---------------- | --------- | --------- |
-| title            | `string`  | ✅        |
-| description      | `string`  | ✅        |
-| start_date       | `date`    |           |
-| end_date         | `date`    |           |
-| year             | `int`     |           |
-| latitude         | `float`   |           |
-| longitude        | `float`   |           |
-| copyright        | `string`  |           |
-| provenance       | `string`  | ✅        |
-| icon\*           | `boolean` |           |
-| icon description | `string`  |           |
-| attachment       | `object`  | ✅        |
+| name           | type     | mandatory |
+| -------------- | -------- | --------- |
+| title          | `string` | ✅        |
+| timeline_title | `string` |           |
+| description    | `string` | ✅        |
+| start_date     | `date`   |           |
+| end_date       | `date`   |           |
+| year           | `string` |           |
+| latitude       | `float`  |           |
+| longitude      | `float`  |           |
+| copyright      | `string` |           |
+| provenance     | `string` | ✅        |
+| attachment     | `object` | ✅        |
 
-\* if _icon_ is `true` _start_date_, _end_date_, _year_ and _icon description_ properties are **mandatory**
+\* if item type is _icon_, the _start_date_, _timeline_title_, _latitude_ and _longitude_ properties are **mandatory**
+
+**Set 3**
+
+| name                       | type     | mandatory |
+| -------------------------- | -------- | --------- |
+| author                     | `string` | ✅        |
+| title of book/article      | `string` | ✅        |
+| title of newspaper/journal | `string` |           |
+| publication year           | `int`    | ✅        |
+| publication month and date | `date`   |           |
+| publisher                  | `string` |           |
+| editor                     | `string` |           |
+| city of publication        | `string` |           |
+| date of access             | `date`   |           |
+| page numbers               | `string` |           |
+| url or doi                 | `string` |           |
+
+**Set 4**
+
+| name  | type     | mandatory |
+| ----- | -------- | --------- |
+| link  | `string` | ✅        |
+| title | `string` | ✅        |
 
 ### API proposal
 
@@ -96,10 +101,9 @@ A daft API proposal
 
 **Query parameters**
 
-| Parameter | Type      | Default | Description                 |
-| --------- | --------- | ------- | --------------------------- |
-| type      | `string`  |         | get sources based on _type_ |
-| icon      | `boolean` |         | get just icons              |
+| Parameter | Type     | Default | Description                 |
+| --------- | -------- | ------- | --------------------------- |
+| type      | `string` | -       | get sources based on _type_ |
 
 **SUCCESS RESPONSE:**
 
@@ -125,13 +129,6 @@ A daft API proposal
 **HTTP REQUEST**
 
 `GET http://myserver.org/items/:id`
-
-**Query parameters**
-
-| Parameter | Type      | Default | Description                 |
-| --------- | --------- | ------- | --------------------------- |
-| type      | `string`  |         | get sources based on _type_ |
-| icon      | `boolean` |         | get just icons              |
 
 **SUCCESS RESPONSE:**
 
@@ -193,7 +190,11 @@ A daft API proposal
 
 **Filtering based on metadata content**
 
-How to filter items based on metadata? eg: Icon parameter is `true`. I tried with `search` but I can't understand how the search is performed? (it seems a free text search, which is not what we are looking for)
+How to filter items based on metadata? eg: date grater than x. I tried with `search` but I can't understand how the search is performed? (it seems a free text search, which is not what we are looking for)
+
+**Filtering based on 2 or more source types**
+
+Is it possible to filter sources on multiple item types? As far as I understand it is now possible just with one type (eg: `icon` and not `[icon,site]`)
 
 **Compact and reformat api response**
 
@@ -246,7 +247,7 @@ Is it possible to have an hydrated response on the _item_?
 
 Omeka has some default sets of metadata. Dublin Core seems the most used but it has al lot of field we won't use, plus it doesn't seem to have any content type validation (`string`, `float`, etc).
 
-Is it possible to add a set based on the 2 sets proposed above and add validation?
+Is it possible to add a set based on the 4 sets proposed above and add validation?
 
 **Sorting API results**
 
