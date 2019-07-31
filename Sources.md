@@ -227,7 +227,7 @@ This is how just the `title` is represented by Omeka:
 }
 ```
 
-**Attached file and related items**
+**Attached file**
 
 In order to get the url of the file attached to the item and the properties of any attached items (or exhibits) we need to do additional API calls.
 Let's say we want to have a detail page of an item with the image and a list of the titles of the Exhibit in which it appears plus a preview of any linked items (eg: the item is linked with a _site item_)
@@ -252,3 +252,11 @@ Is it possible to add a set based on the 4 sets proposed above and add validatio
 **Sorting API results**
 
 Is it possible to order results?
+
+**Related items**
+
+The _item relation_ plugin works, but the `item` api doesn't expose this information. The relations are accessible just form the `/itemrelations` endpoint without the possibility to be filtered per item.
+
+It seems the only way to get item relations is to query all relations and than filter client side.
+
+Is it possible to add relations on the _item_ response?

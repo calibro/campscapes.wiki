@@ -62,3 +62,5 @@ A daft API proposal
 **Omeka short codes**
 
 I tried to use [omeka shortcodes](https://omeka.org/classic/docs/Content/Shortcodes/) to add resources as images but it doesn't seem to work.
+
+UPDATE: shortcodes are interpreted just when rendered with an Omeka _theme_ template and NOT through API.
